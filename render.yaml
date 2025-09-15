@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shopify-mcp-server
+    runtime: python3
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    plan: free
+    env:
+      - key: SHOPIFY_SHOP_URL
+        sync: false
+      - key: SHOPIFY_ACCESS_TOKEN
+        sync: false
+    envVars:
+      - key: PORT
+        value: 10000
